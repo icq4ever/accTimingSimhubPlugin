@@ -139,16 +139,16 @@ namespace AccTimingPlugin
             int? sector1Ms = null, sector2Ms = null, sector3Ms = null;
             try
             {
-                var s1 = pluginManager.GetPropertyValue("DataCorePlugin.GameData.Sector1LastLapMs");
-                var s2 = pluginManager.GetPropertyValue("DataCorePlugin.GameData.Sector2LastLapMs");
-                var s3 = pluginManager.GetPropertyValue("DataCorePlugin.GameData.Sector3LastLapMs");
+                var s1 = pluginManager.GetPropertyValue("DataCorePlugin.GameData.Sector1LastLapTime");
+                var s2 = pluginManager.GetPropertyValue("DataCorePlugin.GameData.Sector2LastLapTime");
+                var s3 = pluginManager.GetPropertyValue("DataCorePlugin.GameData.Sector3LastLapTime");
 
-                if (s1 != null && Convert.ToInt32(s1) > 0)
-                    sector1Ms = Convert.ToInt32(s1);
-                if (s2 != null && Convert.ToInt32(s2) > 0)
-                    sector2Ms = Convert.ToInt32(s2);
-                if (s3 != null && Convert.ToInt32(s3) > 0)
-                    sector3Ms = Convert.ToInt32(s3);
+                if (s1 is TimeSpan ts1 && ts1.TotalMilliseconds > 0)
+                    sector1Ms = (int)ts1.TotalMilliseconds;
+                if (s2 is TimeSpan ts2 && ts2.TotalMilliseconds > 0)
+                    sector2Ms = (int)ts2.TotalMilliseconds;
+                if (s3 is TimeSpan ts3 && ts3.TotalMilliseconds > 0)
+                    sector3Ms = (int)ts3.TotalMilliseconds;
             }
             catch (Exception ex)
             {
